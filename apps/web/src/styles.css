@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #242d2a;
+  background: #f5f3ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.masthead {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #deded7;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #273a35;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 31px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px 6px 6px 2px;
+  color: #f5f3ef;
+  background: #38564b;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+}
+
+.brand-light {
+  color: #829087;
+  font-weight: 400;
+}
+
+.edition,
+.eyebrow,
+.field-label,
+.book-label,
+.page-footer > span:first-child {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.edition {
+  color: #7c8580;
+}
+
+.intro {
+  padding: 75px 0 52px;
+}
+
+.eyebrow {
+  margin: 0 0 17px;
+  color: #698275;
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 68px);
+  font-weight: 500;
+  letter-spacing: -2.7px;
+  line-height: 1.08;
+}
+
+.intro h1 em {
+  color: #718578;
+  font-weight: 500;
+}
+
+.intro-copy {
+  max-width: 520px;
+  margin: 20px 0 0;
+  color: #747d77;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(180px, 0.8fr) minmax(200px, 0.8fr) auto;
+  align-items: end;
+  gap: 17px;
+  padding: 22px;
+  border: 1px solid #e1e1da;
+  border-radius: 7px;
+  background: #fbfaf7;
+}
+
+.filters label,
+.year-field {
+  min-width: 0;
+}
+
+.field-label {
+  display: block;
+  margin: 0 0 9px;
+  color: #7c8580;
+}
+
+.search-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.search-icon {
+  color: #78877e;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #e1e1da;
+  border-radius: 4px;
+  outline: none;
+  color: #34413b;
+  background: #fff;
+  font-size: 13px;
+}
+
+.search-control input {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: #70897a;
+}
+
+.search-control:focus-within {
+  border-bottom: 1px solid #70897a;
+}
+
+.year-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.year-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0a59f;
+}
+
+.year-inputs input {
+  text-align: center;
+}
+
+.year-inputs input::placeholder {
+  color: #9da39e;
+}
+
+.clear-button {
+  height: 40px;
+  padding: 0 5px;
+  border: 0;
+  color: #63756a;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.clear-button:hover {
+  color: #263d32;
+  text-decoration: underline;
+}
+
+.results-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 38px 0 17px;
+}
+
+.results-heading h2 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.results-heading h2 span,
+.status {
+  color: #829087;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.book-card {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid #e1e1da;
+  border-radius: 6px;
+  background: #fbfaf7;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.book-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px #29392e0d;
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.book-label {
+  color: #8c958e;
+  font-size: 9px;
+}
+
+.book-year {
+  color: #718578;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.book-card h3 {
+  margin: 22px 0 5px;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.book-author {
+  margin: 0;
+  color: #728078;
+  font-size: 12px;
+}
+
+.book-description {
+  margin: 17px 0 20px;
+  color: #747d77;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid #e8e7e1;
+  color: #879089;
+  font-size: 10px;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px;
+  border: 1px solid #e1e1da;
+  border-radius: 6px;
+  background: #fbfaf7;
+  color: #65736b;
+  font-size: 13px;
+}
+
+.error-message {
+  border-color: #e7c7bd;
+  color: #8e4b3b;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 66px;
+  padding: 21px 0 27px;
+  border-top: 1px solid #deded7;
+  color: #858e87;
+  font-size: 11px;
+}
+
+@media (max-width: 820px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .page-shell {
+    width: min(100% - 32px, 420px);
+  }
+
+  .masthead {
+    height: 68px;
+  }
+
+  .edition {
+    max-width: 110px;
+    text-align: right;
+    font-size: 8px;
+  }
+
+  .intro {
+    padding: 57px 0 37px;
+  }
+
+  .intro h1 {
+    letter-spacing: -1.6px;
+  }
+
+  .filters,
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    gap: 16px;
+  }
+
+  .book-card {
+    min-height: 215px;
+  }
+
+  .page-footer {
+    margin-top: 45px;
+  }
+}
